@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaultkey — Password Generator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="logo">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" />
+    </div>
+    <main class="card">
+      <header class="card-head">
+        <span class="eyebrow">ABU VAULTKEY</span>
+        <h1>Generate a password</h1>
+        <p class="sub">Generated on the server, nothing leaves this page.</p>
+      </header>
+
+      <form method="POST" action="/">
+        <section class="output-row">
+          <input
+            type="text"
+            class="password-field"
+            readonly
+            value="{{ password or '' }}"
+            placeholder="Press generate"
+          />
+        </section>
+        {% if password %}
+        <p class="copy-note">Tap the field and select all to copy.</p>
+        {% endif %} {% if error %}
+        <p class="error-note">{{ error }}</p>
+        {% endif %}
+
+        <section class="dial-row">
+          <div class="dial">
+            <svg viewBox="0 0 200 110" width="180" height="99">
+              <path
+                d="M10 100 A90 90 0 0 1 190 100"
+                fill="none"
+                stroke="var(--track)"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <path
+                d="M10 100 A90 90 0 0 1 190 100"
+                fill="none"
+                stroke="var(--{{ {'weak':'weak','fair':'fair','strong':'strong','very strong':'vstrong'}.get(strength, 'accent') }})"
+                stroke-width="14"
+                stroke-linecap="round"
+                stroke-dasharray="283"
+                stroke-dashoffset="{{ dial_offset }}"
+              />
+              <line
+                x1="100"
+                y1="100"
+                x2="100"
+                y2="25"
+                stroke="var(--ink)"
+                stroke-width="3"
+                stroke-linecap="round"
+                transform="rotate({{ dial_angle }} 100 100)"
+              />
+              <circle cx="100" cy="100" r="6" fill="var(--ink)" />
+            </svg>
+            <div class="dial-label">
+              <span
+                class="strength-text strength-{{ (strength or '').replace(' ', '-') }}"
+                >{{ strength or '—' }}</span
+              >
+              {% if bits %}<span class="entropy"
+                >{{ bits }} bits of entropy</span
+              >{% endif %}
+            </div>
+          </div>
+        </section>
+
+        <section class="controls">
+          <div class="control-row">
+            <label for="length">Length</label>
+            <input
+              type="number"
+              id="length"
+              name="length"
+              min="4"
+              max="128"
+              value="{{ form.length }}"
+              class="length-input"
+            />
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle">
+              <input
+                type="checkbox"
+                name="uppercase"
+                {%
+                if
+                form.uppercase
+                %}checked{%
+                endif
+                %}
+              />
+              <span class="switch"></span>
+              Uppercase (A–Z)
+            </label>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                name="lowercase"
+                {%
+                if
+                form.lowercase
+                %}checked{%
+                endif
+                %}
+              />
+              <span class="switch"></span>
+              Lowercase (a–z)
+            </label>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                name="digits"
+                {%
+                if
+                form.digits
+                %}checked{%
+                endif
+                %}
+              />
+              <span class="switch"></span>
+              Digits (0–9)
+            </label>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                name="symbols"
+                {%
+                if
+                form.symbols
+                %}checked{%
+                endif
+                %}
+              />
+              <span class="switch"></span>
+              Symbols (!@#$…)
+            </label>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                name="avoid_ambiguous"
+                {%
+                if
+                form.avoid_ambiguous
+                %}checked{%
+                endif
+                %}
+              />
+              <span class="switch"></span>
+              Avoid ambiguous (Il1O0)
+            </label>
+          </div>
+        </section>
+
+        <button type="submit" class="generate-btn">Generate password</button>
+      </form>
+      <footer class="footer">
+        <p>Made with ❤️ by <strong>Muhammad AbuHuraira</strong></p>
+
+        <div class="footer-links">
+          <a
+            href="https://www.linkedin.com/in/abuhurairakhan-dev/"
+            target="_blank"
+            aria-label="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin"></i>
+            Abu Huraira Khan
+          </a>
+
+          <a
+            href="https://github.com/muhammadabuhurair"
+            target="_blank"
+            aria-label="GitHub"
+          >
+            <i class="fa-brands fa-github"></i>
+            ABU Vaultkey
+          </a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
